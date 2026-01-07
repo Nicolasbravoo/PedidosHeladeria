@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heladería - Selector de Pedidos</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🍦 Heladería</h1>
+        <p class="subtitle">Elegí tus productos y gustos favoritos</p>
+
+        <!-- PASO 1: Selección de Productos -->
+        <div class="step active" id="step1">
+            <div class="section">
+                <div class="section-title">Seleccioná tus productos</div>
+                <p style="text-align: center; color: #7f8c8d; font-size: 0.85em; margin-bottom: 15px;">
+                    Usá los botones + y - para agregar o quitar
+                </p>
+                <div class="cart-summary" id="cartSummary" style="display: none;">
+                    <div class="summary-title">Carrito:</div>
+                    <div id="cartItems"></div>
+                    <div class="cart-total">
+                        <strong>Total: $<span id="cartTotal">0</span></strong>
+                    </div>
+                </div>
+                <div class="products" id="products">
+                    <div class="product-card" data-product="kilo" data-flavors="4" data-price="8000">
+                        <div class="product-name">Kilo</div>
+                        <div class="product-price">$8.000</div>
+                        <div class="product-info">Hasta 4 gustos</div>
+                        <div class="product-controls">
+                            <button class="control-btn minus" data-action="decrease">-</button>
+                            <span class="product-quantity">0</span>
+                            <button class="control-btn plus" data-action="increase">+</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="medio-kilo" data-flavors="3" data-price="4500">
+                        <div class="product-name">Medio Kilo</div>
+                        <div class="product-price">$4.500</div>
+                        <div class="product-info">Hasta 3 gustos</div>
+                        <div class="product-controls">
+                            <button class="control-btn minus" data-action="decrease">-</button>
+                            <span class="product-quantity">0</span>
+                            <button class="control-btn plus" data-action="increase">+</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="cuarto" data-flavors="2" data-price="2500">
+                        <div class="product-name">1/4 Kilo</div>
+                        <div class="product-price">$2.500</div>
+                        <div class="product-info">Hasta 2 gustos</div>
+                        <div class="product-controls">
+                            <button class="control-btn minus" data-action="decrease">-</button>
+                            <span class="product-quantity">0</span>
+                            <button class="control-btn plus" data-action="increase">+</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product="cucurucho" data-flavors="2" data-price="2000">
+                        <div class="product-name">Cucurucho</div>
+                        <div class="product-price">$2.000</div>
+                        <div class="product-info">Hasta 2 gustos</div>
+                        <div class="product-controls">
+                            <button class="control-btn minus" data-action="decrease">-</button>
+                            <span class="product-quantity">0</span>
+                            <button class="control-btn plus" data-action="increase">+</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="continueToFlavors" disabled>Continuar a Gustos</button>
+            </div>
+        </div>
+
+        <!-- PASO 2: Selección de Gustos -->
+        <div class="step" id="step2">
+            <button class="back-btn" onclick="goToStep(1)">← Volver</button>
+            <div class="progress-indicator" id="progressIndicator"></div>
+            <div class="price-indicator">
+                <div class="price-label">Subtotal actual:</div>
+                <div class="price-value">$<span id="currentSubtotal">0</span></div>
+            </div>
+            <div class="section">
+                <div class="section-title" id="currentProductTitle">Elegí los gustos</div>
+                <div class="selected-count" id="selectedCount">0 de 0 gustos seleccionados</div>
+                <div class="flavor-grid" id="flavorsGrid">
+                    <!-- Los gustos se generan dinámicamente desde JavaScript -->
+                </div>
+                <button class="btn btn-primary" id="continueToNextProduct">Continuar</button>
+            </div>
+        </div>
+
+        <!-- PASO 3: Método de Entrega -->
+        <div class="step" id="step3">
+            <button class="back-btn" onclick="goToStep(1)">← Volver al inicio</button>
+            <div class="section">
+                <div class="summary-box">
+                    <div class="summary-title">Tu pedido:</div>
+                    <div id="orderSummary"></div>
+                    <div class="summary-total">
+                        <strong>Subtotal: $<span id="subtotalStep3">0</span></strong>
+                    </div>
+                </div>
+
+                <div class="section-title">¿Cómo lo querés recibir?</div>
+                <div class="delivery-options">
+                    <div class="delivery-card" data-delivery="retiro" data-cost="0">
+                        <div class="delivery-icon">🏪</div>
+                        <div class="delivery-name">Retiro en Local</div>
+                        <div class="delivery-cost">Gratis</div>
+                    </div>
+                    <div class="delivery-card" data-delivery="delivery" data-cost="500">
+                        <div class="delivery-icon">🛵</div>
+                        <div class="delivery-name">Delivery</div>
+                        <div class="delivery-cost">+ $500</div>
+                    </div>
+                </div>
+
+                <div class="address-form" id="addressForm">
+                    <div class="form-group">
+                        <label class="form-label">Calle</label>
+                        <input type="text" class="form-input" id="street" placeholder="Ej: Av. Corrientes">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Altura</label>
+                        <input type="text" class="form-input" id="number" placeholder="Ej: 1234">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Entre calles</label>
+                        <input type="text" class="form-input" id="between" placeholder="Ej: Entre Callao y Pueyrredón">
+                    </div>
+                </div>
+
+                <div class="total-box">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span>$<span id="subtotalDisplay">0</span></span>
+                    </div>
+                    <div class="total-row">
+                        <span>Envío:</span>
+                        <span>$<span id="deliveryCostDisplay">0</span></span>
+                    </div>
+                    <div class="total-row total-final">
+                        <span>TOTAL:</span>
+                        <span>$<span id="totalDisplay">0</span></span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" id="continueToPayment" disabled>Continuar al Pago</button>
+            </div>
+        </div>
+
+        <!-- PASO 4: Método de Pago -->
+        <div class="step" id="step4">
+            <button class="back-btn" onclick="goToStep(3)">← Volver</button>
+            <div class="section">
+                <div class="summary-box">
+                    <div class="summary-title">Resumen del pedido:</div>
+                    <div id="finalSummary"></div>
+                </div>
+
+                <div class="total-box">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span>$<span id="finalSubtotal">0</span></span>
+                    </div>
+                    <div class="total-row">
+                        <span>Envío:</span>
+                        <span>$<span id="finalDeliveryCost">0</span></span>
+                    </div>
+                    <div class="total-row total-final">
+                        <span>TOTAL A PAGAR:</span>
+                        <span>$<span id="finalTotal">0</span></span>
+                    </div>
+                </div>
+
+                <div class="section-title">¿Cómo vas a pagar?</div>
+                <div class="payment-options">
+                    <div class="payment-card" data-payment="transferencia">
+                        <div class="payment-icon">💳</div>
+                        <div class="payment-name">Transferencia</div>
+                    </div>
+                    <div class="payment-card" data-payment="efectivo">
+                        <div class="payment-icon">💵</div>
+                        <div class="payment-name">Efectivo</div>
+                    </div>
+                </div>
+
+                <div class="alias-box" id="aliasBox" style="display: none;">
+                    <div class="alias-title">Transferí a este alias:</div>
+                    <div class="alias-text">HELADOS.TIENDA</div>
+                    <div class="alias-amount">Monto: $<span id="transferAmount">0</span></div>
+                </div>
+
+                <div class="cash-form" id="cashForm">
+                    <div class="form-group">
+                        <label class="form-label">¿Con cuánto vas a abonar? (Total: $<span id="cashTotal">0</span>)</label>
+                        <input type="number" class="form-input" id="cashAmount" placeholder="Ej: 10000">
+                        <div class="change-display" id="changeDisplay" style="display: none;">
+                            Vuelto: $<span id="changeAmount">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-success" id="sendWhatsApp" disabled>
+                    📱 Enviar Pedido por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
